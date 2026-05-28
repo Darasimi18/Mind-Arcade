@@ -2,12 +2,12 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Build & Run Raylib",
+            "label": "Build Raylib",
             "type": "shell",
             "command": "powershell",
             "args": [
                 "-Command",
-                "gcc main.c -o build/game -lraylib -lopengl32 -lgdi32 -lwinmm; if ($?) { ./build/game.exe }"
+                "gcc main.c -o build/game -lraylib -lopengl32 -lgdi32 -lwinmm"
             ],
             "group": {
                 "kind": "build",
