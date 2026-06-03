@@ -41,7 +41,7 @@ int main(void)
         cards[index].rect.width = cellSize;
         cards[index].rect.height = cellSize;
 
-        cards[index].revealed = true;
+        cards[index].revealed = false;
         cards[index].matched = false;
 
         index++;
@@ -64,29 +64,56 @@ int main(void)
             DrawLine(gridX, y, gridX + gridW, y, DARKGRAY);
         }
 
-        for (int i = 0; i < 25; i++)
-{
-    if (cards[i].revealed)
-    {   
-        //Drawing the grid cell boder
-        DrawRectangleLines(
-            cards[i].rect.x,
-            cards[i].rect.y,
-            cards[i].rect.width,
-            cards[i].rect.height,
-            BLACK
-        );
-        
-        //Drawing the card number
-        DrawText(
-            TextFormat("%d", cards[i].id),
-            cards[i].rect.x + 20,
-            cards[i].rect.y + 15,
-            20,
-            RED
-        );
-    }
-}
+        //Get the mouse position
+        Vector2 mousePos = GetMousePosition();
+
+        //reveal the clicked card
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+        {
+            for (int i = 0; i < rows * cols; i++)
+            {
+                if (CheckCollisionPointRec(mousePos, cards[i].rect))
+                {
+                    cards[i].revealed = true;
+                }
+            }
+        }
+
+        for (int i = 0; i < rows * cols; i++)
+        {
+            if (cards[i].revealed)
+            {   
+                //Drawing the grid cell boder
+                DrawRectangleLines(
+                    cards[i].rect.x,
+                    cards[i].rect.y,
+                    cards[i].rect.width,
+                    cards[i].rect.height,
+                    BLACK
+                );
+                
+                //Drawing the card number
+                DrawText(
+                    TextFormat("%d", cards[i].id),
+                    cards[i].rect.x + 20,
+                    cards[i].rect.y + 15,
+                    20,
+                    RED
+                );
+            
+            }
+            else
+            {
+                DrawRectangleRec(cards[i].rect, BROWN);
+                DrawRectangleLines(
+                cards[i].rect.x,
+                cards[i].rect.y,
+                cards[i].rect.width,
+                cards[i].rect.height,
+                BLACK
+            );
+            }
+        }
         EndDrawing();
     }
 
